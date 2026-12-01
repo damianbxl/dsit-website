@@ -5,6 +5,8 @@ FN:Damian Suchecki
 ORG:DS IT Consulting SRL
 TITLE:IT Consultant
 TEL;TYPE=WORK,CELL:+32476292324
-EMAIL;TYPE=WORK,INTERNET:damian.suchecki@dsitconsulting.be
+ADR;TYPE=WORK:;;Sint-Amandsstraat 2;Grimbergen;;1853;Belgium
+EMAIL;TYPE=WORK,INTERNET:info@dsitconsulting.be
 URL:https://www.dsitconsulting.be/
+NOTE:TVA / VAT BE1031491763
 END:VCARD

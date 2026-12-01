@@ -158,10 +158,20 @@ if (emailLink) {
   const enquiry = document.querySelector('.enquiry');
   const form = enquiry.querySelector('form');
   const message = form.elements.namedItem('brief');
+  const areaSelect = form.elements.namedItem('area');
   const notice = form.querySelector('.form-status');
   const fallback = form.querySelector('.draft-fallback');
   const labels = form.dataset;
   enquiry.hidden = false;
+
+  for (const link of document.querySelectorAll('.service-enquiry')) {
+    link.addEventListener('click', () => {
+      areaSelect.value = link.dataset.service;
+      enquiry.open = true;
+      areaSelect.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
 
   function makeDraft() {
     const brief = message.value.trim();
@@ -171,7 +181,7 @@ if (emailLink) {
     message.setCustomValidity(brief ? '' : required);
     if (!form.reportValidity()) return null;
 
-    const area = form.elements.namedItem('area').value;
+    const area = areaSelect.selectedOptions[0].textContent;
     const subject = labels.subject + ' — ' + area;
     const body = [labels.greeting, '', labels.area + ' — ' + area, '', brief.replace(/\r?\n/g, '\r\n')].join('\r\n');
     return { subject, body };

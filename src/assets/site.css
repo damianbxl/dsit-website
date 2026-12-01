@@ -96,7 +96,7 @@ h2 { font-size: clamp(2.3rem, 4.1vw, 4.15rem); line-height: 1.045; letter-spacin
 .service-icon { display: grid; place-items: center; height: 3rem; width: 3rem; border-radius: .36rem; background: #eaf0ff; color: var(--blue); margin-bottom: 1.65rem; }
 .service-icon .icon { width: 1.65rem; height: 1.65rem; }
 h3 { font-size: clamp(1.28rem, 1.75vw, 1.72rem); letter-spacing: -.052em; line-height: 1.16; }
-.service > p { min-height: 4.8em; margin-top: .75rem; color: var(--slate); line-height: 1.6; }
+.service > p { margin-top: .75rem; color: var(--slate); line-height: 1.6; }
 .service details { margin-top: 1.2rem; border-top: 1px solid var(--rule); }
 .service summary { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 2.95rem; padding: .7rem 0 .1rem; list-style: none; color: #2246ad; font-size: .92rem; font-weight: 610; }
 summary::-webkit-details-marker { display: none; }
@@ -149,7 +149,6 @@ details[open] > summary .disclosure-mark::after { transform: none; }
   .hero-actions { margin-top: 1.3rem; }
   .tech-inner { gap: .7rem; }
   .tech-label { max-width: 7.5rem; }
-  .service > p { min-height: 6.4em; }
   .section-heading > p { max-width: 20rem; }
   .contact-layout { grid-template-columns: 1fr 1fr; }
 }
@@ -179,7 +178,6 @@ details[open] > summary .disclosure-mark::after { transform: none; }
   .service { padding: 1.3rem; }
   .service-icon { margin-bottom: 1rem; width: 2.55rem; height: 2.55rem; }
   .service-icon .icon { width: 1.45rem; height: 1.45rem; }
-  .service > p { min-height: auto; }
   .service details { margin-top: .8rem; }
   .work-layout, .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 1.7rem; }
   .work-intro p, .about-copy p { max-width: 34rem; }
@@ -338,4 +336,30 @@ details[open] > summary .disclosure-mark::after { transform: none; }
   .reset-filter { justify-self: start; }
   .guide-head h1 { font-size: clamp(2.5rem,10vw,3.3rem); }
   .footer-links { gap: .9rem; }
+}
+
+.services-grid { align-items: stretch; }
+.service { display: flex; flex-direction: column; }
+.service > p { margin-bottom: 1.15rem; }
+.service details { margin-top: auto; }
+.service-enquiry { margin-top: .55rem; }
+.services-grid:has(details[open]) { align-items: start; }
+
+.footer-inner { align-items: center; padding-block: 1.65rem; }
+.company-details { display: grid; gap: .12rem; }
+.company-details > :first-child { color: #eef5f8; font-weight: 600; }
+.company-details address { font-style: normal; }
+.footer-links { gap: .3rem 1.2rem; }
+.footer-links a[href^="mailto:"] { color: #a7eaff; }
+
+@media (min-width: 48rem) and (max-width: 64rem) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 47.99rem) {
+  .footer-inner { align-items: flex-start; gap: .85rem; }
+  .footer-brand { align-items: flex-start; }
+  .hero h1 { font-size: clamp(2.55rem, 8.6vw, 4.5rem); }
+}
+@media (max-width: 22rem) {
+  .hero h1 { font-size: clamp(2rem, 11vw, 2.4rem); }
 }

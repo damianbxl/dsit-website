@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07131c">
-  <title>Technology guide | DS IT Consulting</title>
-  <meta name="description" content="Explore the tools Damian Suchecki uses for endpoint management, identity, Microsoft 365, infrastructure, automation and IT support, with examples from the field and the lab.">
+  <title>Business IT technologies | DS IT Consulting Belgium</title>
+  <meta name="description" content="Explore how DS IT Consulting uses Intune, Microsoft 365, PowerShell and workplace hardware to solve everyday IT problems for businesses in Belgium.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Technology guide | DS IT Consulting">
-  <meta property="og:description" content="Explore the tools Damian Suchecki uses for endpoint management, identity, Microsoft 365, infrastructure, automation and IT support, with examples from the field and the lab.">
+  <meta property="og:title" content="Business IT technologies | DS IT Consulting Belgium">
+  <meta property="og:description" content="Explore how DS IT Consulting uses Intune, Microsoft 365, PowerShell and workplace hardware to solve everyday IT problems for businesses in Belgium.">
   <link rel="alternate" hreflang="en" href="technologies.html">
   <link rel="alternate" hreflang="fr" href="fr/technologies.html">
   <link rel="icon" type="image/png" href="assets/ds-icon.png">
   <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <script defer src="assets/site.js?v=2"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script defer src="assets/site.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
       <div class="wrap">
         <a class="breadcrumb" href="index.html">Home</a>
         <h1>Technology guide</h1>
-        <p>The tools I use to manage devices, resolve incidents and automate support. Each entry includes an example from my work or my test environment.</p>
+        <p>Find the tools behind a business need, from getting a new employee ready on day one to finding the cause of repeated outages. Each entry includes an example from a field assignment or my own test environment.</p>
       </div>
     </div>
     <div class="wrap guide-directory">
@@ -58,37 +58,44 @@
         <section class="tech-group" data-category="devices" aria-labelledby="group-devices">
           <h2 id="group-devices">Endpoint &amp; mobile management</h2>
           <div class="tech-entries">
+          <article class="tech-entry" id="tool-hardware" data-keywords="hardware matériel ordinateur support pc desktops laptops docking stations monitors printers imprimantes écrans périphériques garantie warranty stock">
+            <h3>Workstations, docks &amp; printers</h3>
+            <p>Keep desks usable when equipment fails. I diagnose laptops, displays, docking stations and printers, arrange warranty support or replacement and keep the asset record up to date.</p>
+            <details><summary aria-label="See how I use it — Workstations, docks &amp; printers"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>When an external screen stays blank, I test the monitor, cable, dock and laptop separately. That identifies the part to replace and lets me verify the fix at the desk.</p>
+            </details>
+          </article>
           <article class="tech-entry" id="tool-intune" data-keywords="endpoint MDM MAM compliance iOS iPadOS Android Windows Company Portal Portail d’entreprise">
             <h3>Microsoft Intune</h3>
-            <p>I enrol Windows and mobile devices, assign applications and check which configuration and compliance policies actually reach each device.</p>
+            <p>Give staff the apps they need on company PCs and mobiles. I use Intune to assign software, check compliance and find out why a particular device missed a policy or installation.</p>
             <details><summary aria-label="See how I use it — Microsoft Intune"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>When an app is missing from Company Portal, I trace its assignment from the user or device group to the installation status on the endpoint.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-autopilot" data-keywords="ESP OOBE provisioning onboarding enrolment enrollment déploiement Windows 11">
             <h3>Windows Autopilot</h3>
-            <p>I prepare Windows devices for their first sign-in and troubleshoot the steps between device registration, enrolment and application delivery.</p>
+            <p>Make the first day with a new Windows laptop easier. I configure the setup experience and trace enrolment or application failures that would otherwise hold up a handover.</p>
             <details><summary aria-label="See how I use it — Windows Autopilot"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>In the DS IT Consulting lab, I tested deployment profiles and the Enrollment Status Page to track what a new starter sees during setup.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-configmgr" data-keywords="SCCM MECM ConfigMgr PXE Windows 10 Windows 11 collections packaging">
             <h3>Microsoft Configuration Manager</h3>
-            <p>I use SCCM to prepare Windows workstations, distribute applications and updates, and keep the standard workplace build consistent.</p>
+            <p>Roll out a Windows 11 build or a business application across several PCs in stages. I use SCCM to target the right workstations, track progress and identify machines that need attention.</p>
             <details><summary aria-label="See how I use it — Microsoft Configuration Manager"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a missed deployment, I check the device record, collection membership and deployment status before escalating the specific failure.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-apple" data-keywords="ABM ADE DEP Apps and Books VPP iPhone iPad iOS iPadOS">
             <h3>Apple Business Manager</h3>
-            <p>I work with Automated Device Enrollment and Apps and Books to prepare company iPhones and iPads for management and software distribution.</p>
+            <p>Prepare company iPhones and iPads for handover with the right management settings and work apps. I use Automated Device Enrollment and Apps and Books to reduce manual setup.</p>
             <details><summary aria-label="See how I use it — Apple Business Manager"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>In my test tenant, I checked enrolment and app protection separately on an iPad so I could see which settings applied to the device and which applied inside the work app.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-jamf" data-keywords="AirWatch VMware Mac macOS Android iOS mobile MDM smartphones tablets">
             <h3>Jamf &amp; Workspace ONE</h3>
-            <p>I have used Jamf to deploy Macs and Workspace ONE, formerly AirWatch, to enrol and configure smartphones and tablets in mixed fleets.</p>
+            <p>Bring Macs, smartphones and tablets into the same workplace support process. I use Jamf for Macs and Workspace ONE for mobiles, checking profiles and applications before handover.</p>
             <details><summary aria-label="See how I use it — Jamf &amp; Workspace ONE"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a mobile handover, I check the management profile and required work apps on the device before returning it to the user.</p>
             </details>
@@ -100,14 +107,14 @@
           <div class="tech-entries">
           <article class="tech-entry" id="tool-entra" data-keywords="Azure AD AAD MFA Conditional Access accès conditionnel security groups licences licenses hybrid join">
             <h3>Microsoft Entra ID</h3>
-            <p>I manage users, security groups, licences and app assignments. I use sign-in information and Conditional Access policies to investigate access problems.</p>
+            <p>Keep staff productive when a sign-in or application is blocked. I trace the issue through licences, group membership and Conditional Access so the fix respects your access rules.</p>
             <details><summary aria-label="See how I use it — Microsoft Entra ID"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>If a colleague can sign in but cannot open an application, I check the licence, group assignment and relevant sign-in result.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-ad" data-keywords="AD DS on-premises identity access domain migration directory services security permissions">
             <h3>Active Directory &amp; ADMT</h3>
-            <p>I maintain accounts and group memberships in on-premises directories and have supported domain migrations with the Active Directory Migration Tool.</p>
+            <p>Keep access to internal resources aligned with each person’s role. I maintain domain accounts and groups and help resolve workstation and permission issues during migrations.</p>
             <details><summary aria-label="See how I use it — Active Directory &amp; ADMT"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>During a migration, I help investigate workstation and access issues and document exceptions for the directory team.</p>
             </details>
@@ -119,21 +126,21 @@
           <div class="tech-entries">
           <article class="tech-entry" id="tool-exchange" data-keywords="Microsoft 365 Office 365 Outlook mailboxes shared mailbox on-premises resource mailbox messagerie">
             <h3>Exchange Online &amp; Exchange Server</h3>
-            <p>I provision mailboxes, manage delegated permissions and troubleshoot Outlook access across cloud and on-premises Exchange environments.</p>
+            <p>Keep customer and team email flowing when people change roles or share an inbox. I configure mailboxes and delegation and troubleshoot Outlook in cloud and on-premises environments.</p>
             <details><summary aria-label="See how I use it — Exchange Online &amp; Exchange Server"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a shared mailbox or a meeting room, I check permissions or booking behaviour against what the user sees in Outlook.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-rooms" data-keywords="Microsoft Teams Room Bar Pro Room Navigator Teams Rooms Pro HDMI Outlook hybrid meeting room visioconférence">
             <h3>Teams Rooms, Cisco &amp; Evoko</h3>
-            <p>I coordinate room hardware, Teams meetings and Exchange calendars so people can reserve a space, join a call and share content.</p>
+            <p>Give meeting organisers a room they can book, a call they can join and a screen they can share. I bring the room equipment, Teams and Outlook together and test the experience from both ends of a call.</p>
             <details><summary aria-label="See how I use it — Teams Rooms, Cisco &amp; Evoko"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For two Brussels rooms, I coordinated Cisco Room Bar Pro and Room Navigator installations and tested booking, joining and content sharing before handover.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-sharepoint" data-keywords="SharePoint Online Microsoft Lists OneDrive for Business Microsoft 365 Excel dashboard quality reporting">
             <h3>SharePoint, Lists &amp; OneDrive</h3>
-            <p>I support document access and sharing and use structured Microsoft Lists data to build practical reporting views for teams.</p>
+            <p>Help colleagues find shared files and managers follow the same figures. I troubleshoot document access and use Microsoft Lists to turn team records into practical reporting views.</p>
             <details><summary aria-label="See how I use it — SharePoint, Lists &amp; OneDrive"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a quality register, I used SharePoint list fields to separate the reporting country from the affected countries in a dashboard.</p>
             </details>
@@ -145,21 +152,21 @@
           <div class="tech-entries">
           <article class="tech-entry" id="tool-vmware" data-keywords="VM virtual machines Windows Server vSwitch VLAN virtual networking backup">
             <h3>VMware virtualisation</h3>
-            <p>I work with virtual machines, virtual switches and VLANs. I check the guest and its network configuration when a service becomes unreachable.</p>
+            <p>Prepare virtual machines for the applications your business runs. I help provision VMware guests, check their network settings and verify recovery steps with the infrastructure team.</p>
             <details><summary aria-label="See how I use it — VMware virtualisation"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>An initial check follows the connection from the guest network adapter through its virtual switch to the intended VLAN.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-server" data-keywords="racking servers VPN Wi-Fi LAN DNS DHCP cabling hardware infrastructure">
             <h3>Windows Server &amp; networking</h3>
-            <p>I support server installation, hardware replacement and office connectivity, coordinating hands-on work with infrastructure teams.</p>
+            <p>When several desks go offline at once, I establish whether the fault is local to a device, the office network or a shared service. I coordinate server, hardware and connectivity work with your infrastructure team.</p>
             <details><summary aria-label="See how I use it — Windows Server &amp; networking"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For an office connectivity incident, I establish which users and network paths are affected and record the tests for the infrastructure team.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-azure" data-keywords="Microsoft Azure DNS CNAME custom domain GitHub Actions HTTPS web hosting">
             <h3>Azure Static Web Apps</h3>
-            <p>For the DS IT Consulting company website, I connected a GitHub repository to Azure Static Web Apps and configured the company domain.</p>
+            <p>Publish a business website under your own domain with a repeatable release process. I used Azure Static Web Apps and GitHub Actions for this site and check the published result after each change.</p>
             <details><summary aria-label="See how I use it — Azure Static Web Apps"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>A change committed to the deployment branch triggers GitHub Actions. I check the workflow and the published page to verify the update.</p>
             </details>
@@ -171,21 +178,21 @@
           <div class="tech-entries">
           <article class="tech-entry" id="tool-powershell" data-keywords="scripting provisioning reporting automation Active Directory scripts Windows">
             <h3>PowerShell</h3>
-            <p>I write scripts for recurring provisioning, reporting and support tasks so the same checks can be run consistently across devices or accounts.</p>
+            <p>Reduce time spent checking the same settings across PCs and accounts. I write repeatable PowerShell checks that collect the details support needs and flag exceptions for a technician.</p>
             <details><summary aria-label="See how I use it — PowerShell"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>A script can gather the account or workstation information needed for a ticket and flag entries that need a manual check.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-power-automate" data-keywords="SharePoint Microsoft Lists JSON flows dashboard reporting automation">
             <h3>Power Automate</h3>
-            <p>I connect Microsoft 365 services with flows that move data, update reports and remove repeated copy-and-paste work.</p>
+            <p>Keep a dashboard current without asking a colleague to export the same spreadsheet each week. I build flows that move data from Microsoft 365 lists into the reports your team relies on.</p>
             <details><summary aria-label="See how I use it — Power Automate"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>A flow exports a SharePoint quality register to JSON for a dashboard. If a column changes, I check the field mapping and the resulting output.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-ai-triage" data-keywords="AI IA helpdesk triage automation Outlook Exchange lab labo workflow classification">
             <h3>n8n, Docker &amp; OpenAI API</h3>
-            <p>In my lab, I run n8n in Docker and connect a Microsoft 365 test mailbox to an AI-assisted ticket triage workflow.</p>
+            <p>Explore where a service desk could save time on incoming requests. In my lab, a prototype categorises test emails and drafts replies for a technician to review.</p>
             <details><summary aria-label="See how I use it — n8n, Docker &amp; OpenAI API"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>The prototype classifies an incoming request, suggests a priority and creates a reply draft that a person can review.</p>
             </details>
@@ -197,14 +204,14 @@
           <div class="tech-entries">
           <article class="tech-entry" id="tool-itsm" data-keywords="BITS ITSM ITIL service desk incidents requests tickets assets lifecycle support L2">
             <h3>ServiceNow &amp; TOPdesk</h3>
-            <p>I manage incidents, requests and device records from intake through closure. I document business impact, tests and escalation ownership.</p>
+            <p>Give managers and users a clear view of an open incident. I record its business impact, who is handling the next step and what has been tested, through to closure.</p>
             <details><summary aria-label="See how I use it — ServiceNow &amp; TOPdesk"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a laptop replacement, I connect the support ticket with allocation, return and inventory updates so the next technician can follow the history.</p>
             </details>
           </article>
           <article class="tech-entry" id="tool-nexthink" data-keywords="monitoring Windows telemetry performance audit logs digital employee experience">
             <h3>Nexthink &amp; endpoint diagnostics</h3>
-            <p>I use Nexthink and endpoint diagnostics to investigate workstation performance alongside the symptoms people report.</p>
+            <p>Find evidence behind recurring slow-PC complaints before deciding on a replacement. I compare endpoint observations with the timing and symptoms reported by the user.</p>
             <details><summary aria-label="See how I use it — Nexthink &amp; endpoint diagnostics"><span>See how I use it</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <p>For a slow workstation, I compare the timing of the issue with endpoint observations and document the evidence before escalating.</p>
             </details>
@@ -214,14 +221,18 @@
       </div>
       <div class="no-results" hidden><h2>No matching technologies</h2><p>Try a broader search or choose a different area.</p><button class="button button-secondary" type="button" id="tech-show-all">Show all technologies</button></div>
     </div>
-    <section class="guide-contact"><div class="wrap guide-contact-inner"><h2>Working with one of these tools?</h2><a class="button button-primary" href="index.html#contact">Discuss a project</a></div></section>
+    <section class="guide-contact"><div class="wrap guide-contact-inner"><h2>Need help with your IT environment?</h2><a class="button button-primary" href="index.html#contact">Discuss your IT needs</a></div></section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand"><a href="index.html" aria-label="DS IT Consulting home"><span class="brand-lockup"><img src="assets/ds-it-consulting-logo.webp" width="1536" height="1024" alt="DS IT Consulting"></span></a>
-        <p>© DS IT Consulting SRL · Brussels, Belgium</p>
+        <div class="company-details">
+          <p>© DS IT Consulting SRL</p>
+          <address>Sint-Amandsstraat 2, 1853 Grimbergen, Belgium</address>
+          <p>VAT BE1031491763</p>
+        </div>
       </div>
-      <div class="footer-links"><a href="tel:+32476292324">+32 476 29 23 24</a><a href="index.html#contact">Contact</a>
+      <div class="footer-links"><a href="mailto:info@dsitconsulting.be">info@dsitconsulting.be</a><a href="tel:+32476292324">+32 476 29 23 24</a><a href="index.html#contact">Contact</a>
         <a href="#top">Back to top</a></div>
     </div>
   </footer>

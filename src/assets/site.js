@@ -2,7 +2,8 @@
 
 const menu = document.querySelector('.mobile-nav');
 if (menu) {
-  const closeMenu = () => { menu.open = false; };
+  function closeMenu() { menu.open = false; }
+
   menu.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', closeMenu));
   document.addEventListener('pointerdown', (event) => {
     if (menu.open && !menu.contains(event.target)) closeMenu();
@@ -13,34 +14,135 @@ if (menu) {
       menu.querySelector('summary').focus();
     }
   });
-  window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 60.01rem)').addEventListener('change', (event) => {
     if (event.matches) closeMenu();
   });
 }
 
-// Both language versions use the same section identifiers.
-const languageLinks = document.querySelectorAll('.languages a');
-function setLanguageAnchors() {
-  const fragment = window.location.hash;
+const guide = document.querySelector('.technology-guide');
+const languageLinks = [...document.querySelectorAll('.languages a')];
+function syncLanguageLinks(params, hash) {
   for (const link of languageLinks) {
     const destination = new URL(link.href);
-    destination.hash = fragment;
+    destination.search = params.toString();
+    destination.hash = hash;
     link.href = destination.href;
   }
 }
-setLanguageAnchors();
-window.addEventListener('hashchange', setLanguageAnchors);
 
-const copyButton = document.querySelector('[data-copy-email]');
-if (copyButton) {
-  const address = document.querySelector('.mail-link span');
-  const status = document.querySelector('.copy-status');
-  copyButton.hidden = false;
-  copyButton.addEventListener('click', async () => {
-    const email = address.textContent.trim();
+if (guide) {
+  const query = document.getElementById('tech-query');
+  const category = document.getElementById('tech-category');
+  const count = document.getElementById('tech-count');
+  const reset = document.getElementById('tech-reset');
+  const empty = guide.querySelector('.no-results');
+
+  function normalize(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  const groups = [...guide.querySelectorAll('.tech-group')].map((section) => ({
+    section,
+    entries: [...section.querySelectorAll('.tech-entry')].map((row) => {
+      const content = [...row.querySelectorAll('h3, p')].map((piece) => piece.textContent);
+      const searchable = [section.querySelector('h2').textContent, row.dataset.keywords, ...content];
+      return { row, text: normalize(searchable.join(' ')) };
+    })
+  }));
+
+  const controls = guide.querySelector('.explorer-controls');
+  controls.hidden = false;
+  count.hidden = false;
+
+  function filterParams() {
+    const params = new URLSearchParams();
+    if (category.value) params.set('category', category.value);
+    if (query.value.trim()) params.set('q', query.value.trim());
+    return params;
+  }
+
+  function applyFilters() {
+    const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+    let total = 0;
+    for (const {section, entries} of groups) {
+      const includeGroup = !category.value || section.dataset.category === category.value;
+      let visible = 0;
+      for (const {row, text} of entries) {
+        row.hidden = !(includeGroup && terms.every((term) => text.includes(term)));
+        if (!row.hidden) visible++;
+      }
+      section.hidden = visible === 0;
+      total += visible;
+    }
+    count.textContent = total === 1 ? count.dataset.one : count.dataset.many.replace('{n}', total);
+    empty.hidden = total !== 0;
+    reset.disabled = !query.value && !category.value;
+  }
+
+  function followFragment() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target?.classList.contains('tech-entry') && !target.hidden) {
+      target.querySelector('details').open = true;
+      requestAnimationFrame(() => target.scrollIntoView({block: 'start', behavior: 'instant'}));
+    }
+  }
+
+  function restoreFilters() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('category');
+    category.value = [...category.options].some((option) => option.value === requested) ? requested : '';
+    query.value = (params.get('q') || '').slice(0, query.maxLength);
+    applyFilters();
+    syncLanguageLinks(filterParams(), window.location.hash);
+    followFragment();
+  }
+
+  function filtersChanged() {
+    applyFilters();
+    const params = filterParams();
+    const hash = window.location.hash.startsWith('#tool-') ? '' : window.location.hash;
+    if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+      const destination = new URL(window.location.href);
+      destination.search = params.toString();
+      destination.hash = hash;
+      window.history.replaceState(null, '', destination);
+    }
+    syncLanguageLinks(params, hash);
+  }
+
+  function showAll() {
+    query.value = '';
+    category.value = '';
+    filtersChanged();
+    query.focus();
+  }
+
+  query.addEventListener('input', filtersChanged);
+  category.addEventListener('change', filtersChanged);
+  reset.addEventListener('click', showAll);
+  document.getElementById('tech-show-all').addEventListener('click', showAll);
+  window.addEventListener('popstate', restoreFilters);
+  window.addEventListener('hashchange', () => {
+    syncLanguageLinks(filterParams(), window.location.hash);
+    followFragment();
+  });
+  restoreFilters();
+} else {
+  const keepSection = () => syncLanguageLinks(new URLSearchParams(), window.location.hash);
+  keepSection();
+  window.addEventListener('hashchange', keepSection);
+}
+
+const emailLink = document.querySelector('.mail-link');
+if (emailLink) {
+  const address = emailLink.querySelector('span');
+  const copyEmail = document.querySelector('[data-copy-email]');
+  const copyStatus = document.querySelector('.copy-status');
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(email);
-      status.textContent = copyButton.dataset.copied;
+      await navigator.clipboard.writeText(address.textContent.trim());
+      copyStatus.textContent = copyStatus.dataset.copied;
     } catch {
       const selection = window.getSelection();
       if (selection) {
@@ -49,7 +151,60 @@ if (copyButton) {
         selection.removeAllRanges();
         selection.addRange(range);
       }
-      status.textContent = copyButton.dataset.manual;
+      copyStatus.textContent = copyStatus.dataset.manual;
+    }
+  });
+
+  const enquiry = document.querySelector('.enquiry');
+  const form = enquiry.querySelector('form');
+  const message = form.elements.namedItem('brief');
+  const notice = form.querySelector('.form-status');
+  const fallback = form.querySelector('.draft-fallback');
+  const labels = form.dataset;
+  enquiry.hidden = false;
+
+  function makeDraft() {
+    const brief = message.value.trim();
+    const required = document.documentElement.lang === 'fr'
+      ? 'Décrivez votre besoin en quelques mots.'
+      : 'Please describe what you need in a few words.';
+    message.setCustomValidity(brief ? '' : required);
+    if (!form.reportValidity()) return null;
+
+    const area = form.elements.namedItem('area').value;
+    const subject = labels.subject + ' — ' + area;
+    const body = [labels.greeting, '', labels.area + ' — ' + area, '', brief.replace(/\r?\n/g, '\r\n')].join('\r\n');
+    return { subject, body };
+  }
+
+  form.addEventListener('input', () => {
+    message.setCustomValidity('');
+    notice.textContent = '';
+    fallback.hidden = true;
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const draft = makeDraft();
+    if (!draft) return;
+    notice.textContent = labels.draftReady;
+    const target = emailLink.getAttribute('href').split('?')[0];
+    window.location.href = target + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
+  });
+
+  form.querySelector('[data-copy-brief]').addEventListener('click', async () => {
+    const draft = makeDraft();
+    if (!draft) return;
+    const content = draft.subject + '\r\n\r\n' + draft.body;
+    try {
+      await navigator.clipboard.writeText(content);
+      fallback.hidden = true;
+      notice.textContent = labels.copySuccess;
+    } catch {
+      fallback.value = content;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      notice.textContent = labels.copyManual;
     }
   });
 }

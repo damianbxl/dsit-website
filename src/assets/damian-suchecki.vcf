@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Suchecki;Damian;;;
+FN:Damian Suchecki
+ORG:DS IT Consulting SRL
+TITLE:IT Consultant
+TEL;TYPE=WORK,CELL:+32476292324
+EMAIL;TYPE=WORK,INTERNET:damian.suchecki@dsitconsulting.be
+URL:https://www.dsitconsulting.be/
+END:VCARD

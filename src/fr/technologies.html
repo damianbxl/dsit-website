@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <title>Guide des technologies | DS IT Consulting</title>
+  <meta name="description" content="Découvrez les outils que Damian Suchecki utilise pour les postes, les identités, Microsoft 365, l’infrastructure, l’automatisation et le support, avec des exemples de terrain et de labo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guide des technologies | DS IT Consulting">
+  <meta property="og:description" content="Découvrez les outils que Damian Suchecki utilise pour les postes, les identités, Microsoft 365, l’infrastructure, l’automatisation et le support, avec des exemples de terrain et de labo.">
+  <link rel="alternate" hreflang="en" href="../technologies.html">
+  <link rel="alternate" hreflang="fr" href="technologies.html">
+  <link rel="icon" type="image/png" href="../assets/ds-icon.png">
+  <link rel="preload" as="font" href="../assets/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=2">
+  <script defer src="../assets/site.js?v=2"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Accueil de DS IT Consulting"><span class="brand-lockup"><img src="../assets/ds-it-consulting-logo.webp" width="1536" height="1024" alt="DS IT Consulting"></span></a>
+      <nav class="nav-links" aria-label="Navigation principale"><a href="index.html#services">Services</a>
+        <a href="technologies.html" aria-current="page">Technologies</a>
+        <a href="index.html#projects">Projets</a>
+        <a href="index.html#about">À propos</a></nav>
+      <nav class="languages" aria-label="Choisir une langue"><a href="../technologies.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-hidden="true">/</span><a href="technologies.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a></nav>
+      <a class="button button-header" href="tel:+32476292324" aria-label="Appeler Damian Suchecki, +32 476 29 23 24"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3H4.6C3.7 3 3 3.8 3.1 4.7c.8 8.7 7.5 15.4 16.2 16.2.9.1 1.7-.6 1.7-1.5V17l-4.5-2-2 2c-3.3-1.3-5.8-3.8-7-7l2-2L7.8 3.5A.9.9 0 0 0 7 3z"/></svg><span>+32 476 29 23 24</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="Menu de navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav class="menu-panel" aria-label="Navigation principale">
+          <a href="index.html#services">Services</a>
+        <a href="technologies.html" aria-current="page">Technologies</a>
+        <a href="index.html#projects">Projets</a>
+        <a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a>
+          <a class="menu-phone" href="tel:+32476292324"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3H4.6C3.7 3 3 3.8 3.1 4.7c.8 8.7 7.5 15.4 16.2 16.2.9.1 1.7-.6 1.7-1.5V17l-4.5-2-2 2c-3.3-1.3-5.8-3.8-7-7l2-2L7.8 3.5A.9.9 0 0 0 7 3z"/></svg>+32 476 29 23 24</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main" class="technology-guide" tabindex="-1">
+    <div class="guide-head">
+      <div class="wrap">
+        <a class="breadcrumb" href="index.html">Accueil</a>
+        <h1>Guide des technologies</h1>
+        <p>Les outils que j’utilise pour gérer les appareils, résoudre les incidents et automatiser le support. Chaque fiche présente un exemple issu de mes missions ou de mon environnement de test.</p>
+      </div>
+    </div>
+    <div class="wrap guide-directory">
+      <div class="explorer-controls" role="search" aria-label="Filtrer le guide des technologies" hidden>
+        <div><label for="tech-query">Rechercher un outil</label><div class="search-shell"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.4"/><path d="m15.1 15.1 5.5 5.5"/></svg><input type="search" id="tech-query" maxlength="100" placeholder="Outil ou tâche, par ex. Intune" autocomplete="off" aria-controls="tech-results"></div></div>
+        <div><label for="tech-category">Domaine d’intervention</label><div class="select-shell"><select id="tech-category" aria-controls="tech-results"><option value="">Tous les domaines</option><option value="devices">Gestion des postes et des mobiles</option><option value="identity">Identités et accès</option><option value="collaboration">Microsoft 365 et collaboration</option><option value="infrastructure">Infrastructure et cloud</option><option value="automation">Automatisation et IA</option><option value="operations">Support et diagnostic</option></select></div></div>
+        <button type="button" class="reset-filter" id="tech-reset">Réinitialiser</button>
+      </div>
+      <p class="results-status" id="tech-count" role="status" data-one="1 technologie" data-many="{n} technologies" hidden></p>
+      <div id="tech-results">
+        <section class="tech-group" data-category="devices" aria-labelledby="group-devices">
+          <h2 id="group-devices">Gestion des postes et des mobiles</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-intune" data-keywords="endpoint MDM MAM compliance iOS iPadOS Android Windows Company Portal Portail d’entreprise">
+            <h3>Microsoft Intune</h3>
+            <p>J’inscris les appareils Windows et mobiles, j’attribue les applications et je vérifie quelles stratégies de configuration et de conformité sont réellement appliquées.</p>
+            <details><summary aria-label="Exemple concret — Microsoft Intune"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Quand une application manque dans le Portail d’entreprise, je vérifie son attribution au groupe d’utilisateurs ou d’appareils, puis son état d’installation sur le poste.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-autopilot" data-keywords="ESP OOBE provisioning onboarding enrolment enrollment déploiement Windows 11">
+            <h3>Windows Autopilot</h3>
+            <p>Je prépare les postes Windows pour la première connexion et je dépanne les étapes entre l’enregistrement du poste, son inscription et l’installation des applications.</p>
+            <details><summary aria-label="Exemple concret — Windows Autopilot"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Dans le labo DS IT Consulting, j’ai testé les profils de déploiement et la page d’état d’inscription pour suivre ce que voit un nouvel arrivant lors de la configuration.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-configmgr" data-keywords="SCCM MECM ConfigMgr PXE Windows 10 Windows 11 collections packaging">
+            <h3>Microsoft Configuration Manager</h3>
+            <p>J’utilise SCCM pour préparer les postes Windows, distribuer les applications et mises à jour et maintenir une configuration homogène.</p>
+            <details><summary aria-label="Exemple concret — Microsoft Configuration Manager"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Lorsqu’un poste ne reçoit pas un déploiement, je vérifie sa fiche, son appartenance à la collection et l’état du déploiement avant de transmettre le diagnostic.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-apple" data-keywords="ABM ADE DEP Apps and Books VPP iPhone iPad iOS iPadOS">
+            <h3>Apple Business Manager</h3>
+            <p>J’utilise l’inscription automatisée et Apps et livres pour préparer la gestion des iPhone et iPad professionnels et la distribution des applications.</p>
+            <details><summary aria-label="Exemple concret — Apple Business Manager"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Dans mon environnement de test, j’ai vérifié séparément l’inscription de l’iPad et la protection des applications pour distinguer les règles appliquées à l’appareil de celles appliquées dans l’application.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-jamf" data-keywords="AirWatch VMware Mac macOS Android iOS mobile MDM smartphones tablets">
+            <h3>Jamf et Workspace ONE</h3>
+            <p>J’ai utilisé Jamf pour déployer des Mac et Workspace ONE, anciennement AirWatch, pour inscrire et configurer des smartphones et tablettes dans des parcs mixtes.</p>
+            <details><summary aria-label="Exemple concret — Jamf et Workspace ONE"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Avant de remettre un appareil mobile, je vérifie son profil de gestion et la présence des applications professionnelles nécessaires.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+        <section class="tech-group" data-category="identity" aria-labelledby="group-identity">
+          <h2 id="group-identity">Identités et accès</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-entra" data-keywords="Azure AD AAD MFA Conditional Access accès conditionnel security groups licences licenses hybrid join">
+            <h3>Microsoft Entra ID</h3>
+            <p>Je gère les utilisateurs, les groupes de sécurité, les licences et les attributions d’applications. J’analyse les connexions et les règles d’accès conditionnel en cas de blocage.</p>
+            <details><summary aria-label="Exemple concret — Microsoft Entra ID"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Si une personne peut se connecter mais ne peut pas ouvrir une application, je vérifie sa licence, le groupe attribué et le résultat de la connexion concernée.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-ad" data-keywords="AD DS on-premises identity access domain migration directory services security permissions">
+            <h3>Active Directory et ADMT</h3>
+            <p>Je gère les comptes et les groupes dans les annuaires locaux et j’ai participé à des migrations de domaines avec Active Directory Migration Tool.</p>
+            <details><summary aria-label="Exemple concret — Active Directory et ADMT"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Lors d’une migration, j’aide à diagnostiquer les problèmes de poste ou d’accès et je documente les exceptions pour l’équipe annuaire.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+        <section class="tech-group" data-category="collaboration" aria-labelledby="group-collaboration">
+          <h2 id="group-collaboration">Microsoft 365 et collaboration</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-exchange" data-keywords="Microsoft 365 Office 365 Outlook mailboxes shared mailbox on-premises resource mailbox messagerie">
+            <h3>Exchange Online et Exchange Server</h3>
+            <p>Je crée des boîtes aux lettres, gère les délégations et dépanne les accès Outlook dans Exchange Online et les environnements Exchange locaux.</p>
+            <details><summary aria-label="Exemple concret — Exchange Online et Exchange Server"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Pour une boîte partagée ou une salle, je compare les droits ou les règles de réservation avec le comportement observé dans Outlook.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-rooms" data-keywords="Microsoft Teams Room Bar Pro Room Navigator Teams Rooms Pro HDMI Outlook hybrid meeting room visioconférence">
+            <h3>Teams Rooms, Cisco et Evoko</h3>
+            <p>Je coordonne les équipements de salle, les réunions Teams et les calendriers Exchange pour que les utilisateurs puissent réserver, rejoindre un appel et partager du contenu.</p>
+            <details><summary aria-label="Exemple concret — Teams Rooms, Cisco et Evoko"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Pour deux salles à Bruxelles, j’ai coordonné l’installation de Cisco Room Bar Pro et Room Navigator, puis testé la réservation, la participation aux réunions et le partage de contenu.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-sharepoint" data-keywords="SharePoint Online Microsoft Lists OneDrive for Business Microsoft 365 Excel dashboard quality reporting">
+            <h3>SharePoint, Lists et OneDrive</h3>
+            <p>Je dépanne les accès aux documents et leur partage. J’utilise les données structurées de Microsoft Lists pour créer des vues de suivi adaptées aux équipes.</p>
+            <details><summary aria-label="Exemple concret — SharePoint, Lists et OneDrive"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Pour un registre qualité, j’ai utilisé les champs d’une liste SharePoint pour distinguer le pays déclarant des pays concernés dans un tableau de bord.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+        <section class="tech-group" data-category="infrastructure" aria-labelledby="group-infrastructure">
+          <h2 id="group-infrastructure">Infrastructure et cloud</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-vmware" data-keywords="VM virtual machines Windows Server vSwitch VLAN virtual networking backup">
+            <h3>Virtualisation VMware</h3>
+            <p>Je travaille avec des machines virtuelles, des commutateurs virtuels et des VLAN. Lorsqu’un service devient inaccessible, je vérifie le système invité et sa configuration réseau.</p>
+            <details><summary aria-label="Exemple concret — Virtualisation VMware"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Je vérifie le chemin de connexion depuis la carte réseau de la machine virtuelle jusqu’au VLAN attendu, en passant par le commutateur virtuel.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-server" data-keywords="racking servers VPN Wi-Fi LAN DNS DHCP cabling hardware infrastructure">
+            <h3>Windows Server et réseaux</h3>
+            <p>J’interviens sur l’installation de serveurs, le remplacement de matériel et la connectivité des bureaux en coordination avec les équipes infrastructure.</p>
+            <details><summary aria-label="Exemple concret — Windows Server et réseaux"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Lors d’un incident réseau, j’identifie les utilisateurs et les connexions touchés, puis je consigne les tests réalisés pour l’équipe infrastructure.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-azure" data-keywords="Microsoft Azure DNS CNAME custom domain GitHub Actions HTTPS web hosting">
+            <h3>Azure Static Web Apps</h3>
+            <p>Pour le site de DS IT Consulting, j’ai relié un dépôt GitHub à Azure Static Web Apps et configuré le domaine de l’entreprise.</p>
+            <details><summary aria-label="Exemple concret — Azure Static Web Apps"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Une modification validée sur la branche de déploiement déclenche GitHub Actions. Je vérifie le workflow et la page publiée pour contrôler la mise à jour.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+        <section class="tech-group" data-category="automation" aria-labelledby="group-automation">
+          <h2 id="group-automation">Automatisation et IA</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-powershell" data-keywords="scripting provisioning reporting automation Active Directory scripts Windows">
+            <h3>PowerShell</h3>
+            <p>J’écris des scripts pour le provisionnement, les rapports et les tâches de support récurrentes afin de répéter les mêmes vérifications sur plusieurs postes ou comptes.</p>
+            <details><summary aria-label="Exemple concret — PowerShell"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Un script peut rassembler les informations d’un compte ou d’un poste nécessaires à un ticket et signaler les éléments à vérifier manuellement.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-power-automate" data-keywords="SharePoint Microsoft Lists JSON flows dashboard reporting automation">
+            <h3>Power Automate</h3>
+            <p>Je relie les services Microsoft 365 avec des flux qui transfèrent les données, actualisent les rapports et évitent les copier-coller répétitifs.</p>
+            <details><summary aria-label="Exemple concret — Power Automate"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Un flux exporte un registre qualité SharePoint au format JSON pour alimenter un tableau de bord. Lorsqu’une colonne change, je vérifie la correspondance des champs et le résultat.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-ai-triage" data-keywords="AI IA helpdesk triage automation Outlook Exchange lab labo workflow classification">
+            <h3>n8n, Docker et API OpenAI</h3>
+            <p>Dans mon labo, je fais tourner n8n dans Docker et relie une boîte de test Microsoft 365 à un flux de tri de tickets assisté par IA.</p>
+            <details><summary aria-label="Exemple concret — n8n, Docker et API OpenAI"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Le prototype classe la demande entrante, propose une priorité et prépare un brouillon de réponse qu’une personne peut relire.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+        <section class="tech-group" data-category="operations" aria-labelledby="group-operations">
+          <h2 id="group-operations">Support et diagnostic</h2>
+          <div class="tech-entries">
+          <article class="tech-entry" id="tool-itsm" data-keywords="BITS ITSM ITIL service desk incidents requests tickets assets lifecycle support L2">
+            <h3>ServiceNow et TOPdesk</h3>
+            <p>Je gère les incidents, les demandes et les fiches de matériel jusqu’à leur clôture. Je documente l’impact métier, les tests et l’équipe responsable de l’escalade.</p>
+            <details><summary aria-label="Exemple concret — ServiceNow et TOPdesk"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Pour un remplacement de portable, je relie le ticket à l’attribution, au retour et à la mise à jour du stock afin que le technicien suivant puisse retracer l’historique.</p>
+            </details>
+          </article>
+          <article class="tech-entry" id="tool-nexthink" data-keywords="monitoring Windows telemetry performance audit logs digital employee experience">
+            <h3>Nexthink et diagnostic des postes</h3>
+            <p>J’utilise Nexthink et les outils de diagnostic des postes pour rapprocher les problèmes de performance des symptômes décrits par les utilisateurs.</p>
+            <details><summary aria-label="Exemple concret — Nexthink et diagnostic des postes"><span>Exemple concret</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <p>Pour un poste lent, je compare l’heure d’apparition du problème aux observations sur le poste et je documente les éléments utiles avant l’escalade.</p>
+            </details>
+          </article>
+          </div>
+        </section>
+      </div>
+      <div class="no-results" hidden><h2>Aucune technologie trouvée</h2><p>Essayez un autre terme ou sélectionnez un autre domaine.</p><button class="button button-secondary" type="button" id="tech-show-all">Afficher toutes les technologies</button></div>
+    </div>
+    <section class="guide-contact"><div class="wrap guide-contact-inner"><h2>Vous utilisez l’un de ces outils ?</h2><a class="button button-primary" href="index.html#contact">Parlons de votre projet</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><a href="index.html" aria-label="Accueil de DS IT Consulting"><span class="brand-lockup"><img src="../assets/ds-it-consulting-logo.webp" width="1536" height="1024" alt="DS IT Consulting"></span></a>
+        <p>© DS IT Consulting SRL · Bruxelles, Belgique</p>
+      </div>
+      <div class="footer-links"><a href="tel:+32476292324">+32 476 29 23 24</a><a href="index.html#contact">Contact</a>
+        <a href="#top">Retour en haut</a></div>
+    </div>
+  </footer>
+</body>
+</html>

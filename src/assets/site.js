@@ -183,7 +183,10 @@ if (emailLink) {
 
     const area = areaSelect.selectedOptions[0].textContent;
     const subject = labels.subject + ' — ' + area;
-    const body = [labels.greeting, '', labels.area + ' — ' + area, '', brief.replace(/\r?\n/g, '\r\n')].join('\r\n');
+    const fr = document.documentElement.lang === 'fr';
+    const names = [['name',fr?'Nom':'Name'],['company',fr?'Entreprise':'Company'],['email','Email'],['phone',fr?'Téléphone':'Phone']];
+    const contact = names.map(([key,label]) => label + ': ' + (form.elements.namedItem(key)?.value.trim() || '—'));
+    const body = [labels.greeting, '', ...contact, labels.area + ' — ' + area, '', brief.replace(/\r?\n/g, '\r\n')].join('\r\n');
     return { subject, body };
   }
 
@@ -192,13 +195,69 @@ if (emailLink) {
     notice.textContent = '';
     fallback.hidden = true;
   });
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const send = form.querySelector('[type=submit]');
+  const fr = document.documentElement.lang === 'fr';
+  const captcha = document.createElement('div');
+  captcha.className = 'captcha-container';
+  form.querySelector('.form-actions').before(captcha);
+  let captchaId = null, captchaToken = '', configured = false;
+  function openDraft() {
     const draft = makeDraft();
     if (!draft) return;
     notice.textContent = labels.draftReady;
     const target = emailLink.getAttribute('href').split('?')[0];
     window.location.href = target + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
+  }
+  form.querySelector('[data-email-draft]')?.addEventListener('click', openDraft);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const draft = makeDraft();
+    if (!draft) return;
+    send.disabled = true;
+    try {
+      if (!configured) {
+        const response = await fetch('/api/contact', {headers:{Accept:'application/json'},cache:'no-store'});
+        if (!response.ok) throw Error('Unavailable');
+        const config = await response.json();
+        if (!config.siteKey) throw Error('Unavailable');
+        if (!window.turnstile) {
+          await new Promise((resolve,reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.onload = resolve; script.onerror = reject;
+            document.head.append(script);
+          });
+        }
+        await new Promise((resolve) => window.turnstile.ready(resolve));
+        captchaId = window.turnstile.render(captcha, {
+          sitekey: config.siteKey,
+          action:'contact',
+          callback: (token) => { captchaToken = token; notice.textContent = fr ? 'Vérification terminée. Cliquez sur Envoyer la demande.' : 'Verification complete. Click Send enquiry.'; },
+          'expired-callback': () => { captchaToken = ''; },
+          'error-callback': () => { captchaToken = ''; notice.textContent = labels.failed; }
+        });
+        configured = true;
+        notice.textContent = fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
+        return;
+      }
+      if (!captchaToken) {
+        notice.textContent = fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
+        return;
+      }
+      notice.textContent = labels.sending;
+      const data = Object.fromEntries(new FormData(form));
+      data.token = captchaToken;
+      data.language = fr ? 'fr' : 'en';
+      const response = await fetch('/api/contact', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if (!response.ok) throw Error('Unavailable');
+      form.reset();
+      notice.textContent = labels.sent;
+    } catch {
+      notice.textContent = labels.failed;
+    } finally {
+      if (configured && captchaToken) { window.turnstile.reset(captchaId); captchaToken = ''; }
+      send.disabled = false;
+    }
   });
 
   form.querySelector('[data-copy-brief]').addEventListener('click', async () => {

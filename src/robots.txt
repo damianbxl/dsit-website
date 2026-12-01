@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dsitconsulting.be/sitemap.xml

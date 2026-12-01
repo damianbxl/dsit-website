@@ -1,0 +1,12 @@
+{
+  "name": "dsit-contact-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/contact.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.0"
+  }
+}

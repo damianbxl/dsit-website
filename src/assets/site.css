@@ -207,7 +207,7 @@ details[open] > summary .disclosure-mark::after { transform: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 70rem) {
   .nav-links, .button-header { display: none; }
   .mobile-nav { display: block; }
   .mobile-nav summary { display: flex; align-items: center; justify-content: center; list-style: none; gap: .4rem; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--rule); border-radius: .3rem; }
@@ -306,7 +306,7 @@ details[open] > summary .disclosure-mark::after { transform: none; }
   .tech-entries { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .guide-feature-grid { grid-template-columns: minmax(0,.77fr) minmax(0,1.2fr); gap: 2.1rem; }
 }
-@media (max-width: 60rem) {
+@media (max-width: 70rem) {
   .header-inner { min-height: 4.65rem; }
   .mobile-nav summary { border-color: #60737f; }
   .header-inner .languages { margin-right: .25rem; }

@@ -14,7 +14,7 @@ if (menu) {
       menu.querySelector('summary').focus();
     }
   });
-  window.matchMedia('(min-width: 60.01rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 70.01rem)').addEventListener('change', (event) => {
     if (event.matches) closeMenu();
   });
 }
@@ -38,7 +38,7 @@ if (guide) {
   const empty = guide.querySelector('.no-results');
 
   function normalize(value) {
-    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ł/g,'l');
   }
 
   const groups = [...guide.querySelectorAll('.tech-group')].map((section) => ({
@@ -175,7 +175,7 @@ if (emailLink) {
 
   function makeDraft() {
     const brief = message.value.trim();
-    const required = document.documentElement.lang === 'fr'
+    const required = document.documentElement.lang === 'pl' ? 'Opisz swoje potrzeby w kilku słowach.' : document.documentElement.lang === 'fr'
       ? 'Décrivez votre besoin en quelques mots.'
       : 'Please describe what you need in a few words.';
     message.setCustomValidity(brief ? '' : required);
@@ -184,7 +184,8 @@ if (emailLink) {
     const area = areaSelect.selectedOptions[0].textContent;
     const subject = labels.subject + ' — ' + area;
     const fr = document.documentElement.lang === 'fr';
-    const names = [['name',fr?'Nom':'Name'],['company',fr?'Entreprise':'Company'],['email','Email'],['phone',fr?'Téléphone':'Phone']];
+    const pl = document.documentElement.lang === 'pl';
+    const names = [['name',pl?'Imię i nazwisko':fr?'Nom':'Name'],['company',pl?'Firma':fr?'Entreprise':'Company'],['email','Email'],['phone',pl?'Telefon':fr?'Téléphone':'Phone']];
     const contact = names.map(([key,label]) => label + ': ' + (form.elements.namedItem(key)?.value.trim() || '—'));
     const body = [labels.greeting, '', ...contact, labels.area + ' — ' + area, '', brief.replace(/\r?\n/g, '\r\n')].join('\r\n');
     return { subject, body };
@@ -197,6 +198,7 @@ if (emailLink) {
   });
   const send = form.querySelector('[type=submit]');
   const fr = document.documentElement.lang === 'fr';
+  const pl = document.documentElement.lang === 'pl';
   const captcha = document.createElement('div');
   captcha.className = 'captcha-container';
   form.querySelector('.form-actions').before(captcha);
@@ -232,22 +234,22 @@ if (emailLink) {
         captchaId = window.turnstile.render(captcha, {
           sitekey: config.siteKey,
           action:'contact',
-          callback: (token) => { captchaToken = token; notice.textContent = fr ? 'Vérification terminée. Cliquez sur Envoyer la demande.' : 'Verification complete. Click Send enquiry.'; },
+          callback: (token) => { captchaToken = token; notice.textContent = pl ? 'Weryfikacja zakończona. Kliknij Wyślij zapytanie.' : fr ? 'Vérification terminée. Cliquez sur Envoyer la demande.' : 'Verification complete. Click Send enquiry.'; },
           'expired-callback': () => { captchaToken = ''; },
           'error-callback': () => { captchaToken = ''; notice.textContent = labels.failed; }
         });
         configured = true;
-        notice.textContent = fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
+        notice.textContent = pl ? 'Dokończ weryfikację antyspamową.' : fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
         return;
       }
       if (!captchaToken) {
-        notice.textContent = fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
+        notice.textContent = pl ? 'Dokończ weryfikację antyspamową.' : fr ? 'Veuillez terminer la vérification anti-spam.' : 'Please complete the anti-spam verification.';
         return;
       }
       notice.textContent = labels.sending;
       const data = Object.fromEntries(new FormData(form));
       data.token = captchaToken;
-      data.language = fr ? 'fr' : 'en';
+      data.language = pl ? 'pl' : fr ? 'fr' : 'en';
       const response = await fetch('/api/contact', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       if (!response.ok) throw Error('Unavailable');
       form.reset();
@@ -276,4 +278,72 @@ if (emailLink) {
       notice.textContent = labels.copyManual;
     }
   });
+}
+
+// Accessible hero slideshow. The original photograph stays available without JavaScript.
+// Generated WebP files take precedence over the local vector alternatives when present.
+const hero = document.querySelector('[data-hero-carousel]');
+if (hero) {
+  const picture = hero.querySelector('.photo-window img');
+  const base = new URL('.', picture.src);
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const frames = [{url:picture.src,alt:picture.alt}];
+  let active=0, timer=null, paused=preference.matches, ready=false;
+  const labels=hero.dataset;
+  const controls=document.createElement('div');
+  controls.className='hero-carousel-controls';
+  controls.hidden=true;
+  const button=(label,content)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.setAttribute('aria-label',label); b.title=label; b.textContent=content;
+    return b;
+  };
+  const prev=button(labels.prev,'‹');
+  const pause=button(paused?labels.play:labels.pause,paused?'▶':'Ⅱ');
+  const next=button(labels.next,'›');
+  const counter=document.createElement('span');
+  counter.className='hero-carousel-counter'; counter.setAttribute('aria-hidden','true');
+  controls.append(prev,pause,next,counter); hero.append(controls);
+  function update(){
+    const label=paused?labels.play:labels.pause;
+    pause.setAttribute('aria-label',label); pause.title=label; pause.textContent=paused?'▶':'Ⅱ';
+    counter.textContent=(active+1)+' / '+frames.length;
+  }
+  function show(index){
+    active=(index+frames.length)%frames.length;
+    picture.src=frames[active].url; picture.alt=frames[active].alt;
+    picture.classList.remove('hero-fade');
+    if(!preference.matches){ void picture.offsetWidth; picture.classList.add('hero-fade'); }
+    update();
+  }
+  function restart(){
+    clearInterval(timer); timer=null;
+    if(ready&&!paused&&!document.hidden) timer=setInterval(()=>show(active+1),10000);
+  }
+  prev.addEventListener('click',()=>{show(active-1);restart();});
+  next.addEventListener('click',()=>{show(active+1);restart();});
+  pause.addEventListener('click',()=>{paused=!paused;update();restart();});
+  document.addEventListener('visibilitychange',restart);
+  preference.addEventListener('change',()=>{paused=preference.matches;update();restart();});
+  const load=(url)=>new Promise(resolve=>{
+    const img=new Image();
+    const timeout=setTimeout(()=>resolve(null),5000);
+    img.onload=()=>{clearTimeout(timeout);resolve(url);};
+    img.onerror=()=>{clearTimeout(timeout);resolve(null);};
+    img.src=url;
+  });
+  async function prepare(){
+    const names=['cloud','workplace','automation'];
+    const extra=await Promise.all(names.map(async name=>{
+      const webp=new URL('hero-'+name+'.webp',base).href;
+      const svg=new URL('hero-'+name+'.svg',base).href;
+      const url=await load(webp)||await load(svg);
+      return url?{url,alt:labels[name]}:null;
+    }));
+    frames.push(...extra.filter(Boolean));
+    ready=frames.length>1;
+    controls.hidden=!ready;
+    update();restart();
+  }
+  prepare();
 }

@@ -35,7 +35,7 @@ app.http('contact',{
       if(!oauth.ok)throw Error('Authentication failed');
       const auth=await oauth.json();
       if(!auth.access_token)throw Error('Authentication failed');
-      const body=['New website enquiry','Name: '+name,'Company: '+company,'Email: '+email,'Phone: '+phone,'Service: '+(area||'general'),'Language: '+(data.language==='fr'?'FR':'EN'),'','Message:',brief].join('\n');
+      const body=['New website enquiry','Name: '+name,'Company: '+company,'Email: '+email,'Phone: '+phone,'Service: '+(area||'general'),'Language: '+(data.language==='pl'?'PL':data.language==='fr'?'FR':'EN'),'','Message:',brief].join('\n');
       const sent=await fetch('https://graph.microsoft.com/v1.0/users/'+encodeURIComponent(process.env.CONTACT_SENDER)+'/sendMail',{method:'POST',headers:{Authorization:'Bearer '+auth.access_token,'Content-Type':'application/json'},body:JSON.stringify({message:{subject:'DS IT Consulting — Website enquiry',body:{contentType:'Text',content:body},toRecipients:[{emailAddress:{address:RECIPIENT}}],replyTo:[{emailAddress:{address:email}}]},saveToSentItems:true}),signal:AbortSignal.timeout(8000)});
       if(sent.status!==202)throw Error('Delivery rejected');
       return result(202,{accepted:true});

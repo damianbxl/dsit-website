@@ -387,3 +387,27 @@ details[open] > summary .disclosure-mark::after { transform: none; }
 .privacy-section p { color:var(--slate); max-width:75ch; }
 @media(max-width:60rem) { .business-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:37rem) { .business-grid,.business-grid-three,.enquiry-fields { grid-template-columns:1fr; } }
+
+
+/* Three-language navigation and accessible hero slideshow */
+@media(max-width:70rem){
+  .nav-links,.button-header{display:none}
+  .mobile-nav{display:block}
+  .mobile-nav summary{display:flex;align-items:center;justify-content:center;list-style:none;min-width:2.75rem;min-height:2.75rem;border:1px solid #60737f;border-radius:.3rem}
+}
+@media(max-width:25rem){
+  .header-inner{gap:.35rem}
+  .header-inner .languages{margin-right:0}
+  .header-inner .brand-lockup{width:7.1rem}
+  .languages a{min-width:1.55rem;font-size:.78rem}
+}
+.hero-carousel-controls{position:absolute;z-index:3;bottom:.8rem;right:.8rem;display:flex;align-items:center;gap:.25rem;padding:.25rem;background:#07131ce6;border:1px solid #66818d;border-radius:.4rem;color:white}
+.hero-carousel-controls[hidden]{display:none}
+.hero-carousel-controls button{display:inline-grid;place-items:center;min-width:2.6rem;min-height:2.6rem;background:transparent;color:#fff;border:0;border-radius:.2rem;font-size:1.25rem;cursor:pointer}
+.hero-carousel-controls button:hover{background:#27475b}
+.hero-carousel-controls button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.hero-carousel-counter{font-size:.76rem;min-width:2.6rem;text-align:center;padding:0 .25rem;font-variant-numeric:tabular-nums}
+.hero-fade{animation:dsit-hero-fade .65s ease both}
+@keyframes dsit-hero-fade{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-fade{animation:none}}
+html[lang=pl] .hero h1{overflow-wrap:normal}
